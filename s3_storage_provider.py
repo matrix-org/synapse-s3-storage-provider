@@ -166,20 +166,13 @@ class S3StorageProviderBackend(StorageProvider):
         return await make_deferred_yieldable(d)
 
     async def delete(self, path: str, file_info: FileInfo) -> None:
-        def inner():
-            if "SSECustomerKey" in self.extra_args and "SSECustomerAlgorithm" in self.extra_args:
-                self._get_s3_client().delete_object(
-                    Bucket=self.bucket,
-                    Key=self.prefix + path,
-                    SSECustomerKey=self.extra_args["SSECustomerKey"],
-                    SSECustomerAlgorithm=self.extra_args["SSECustomerAlgorithm"],
-                )
-            else:
-                self._get_s3_client().delete_object(
-                    Bucket=self.bucket,
-                    Key=self.prefix + path,
-                )
-        await run_in_background(inner)
+        await run_in_background(
+            self._module_api.defer_to_threadpool,
+            self._s3_pool,
+            self._get_s3_client().delete_object,
+            Bucket=self.bucket,
+            Key=self.prefix + path,
+        )
 
     @staticmethod
     def parse_config(config):
