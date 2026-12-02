@@ -29,9 +29,9 @@ from twisted.python.failure import Failure
 from twisted.python.threadpool import ThreadPool
 
 from synapse.logging.context import make_deferred_yieldable
-from synapse.module_api import ModuleApi, run_in_background
 from synapse.media._base import Responder
 from synapse.media.storage_provider import StorageProvider
+from synapse.module_api import ModuleApi, run_in_background
 
 logger = logging.getLogger("synapse.s3")
 
