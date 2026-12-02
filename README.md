@@ -29,11 +29,15 @@ media_storage_providers:
     secret_access_key: <S3_SECRET_ACCESS_KEY>
     session_token: <S3_SESSION_TOKEN>
 
-    # Server Side Encryption for Customer-provided keys
+    # Server Side Encryption for Customer-provided keys (SSE-C)
     #sse_customer_key: <S3_SSEC_KEY>
     # Your SSE-C algorithm is very likely AES256
     # Default is AES256.
     #sse_customer_algo: <S3_SSEC_ALGO>
+
+    # Server Side Encryption with S3-managed keys (SSE-S3)
+    # Only AES256 is supported. Cannot be combined with SSE-C options.
+    #server_side_encryption: AES256
 
     # The object storage class used when uploading files to the bucket.
     # Default is STANDARD.

@@ -202,6 +202,16 @@ class S3StorageProviderBackend(StorageProvider):
         if "session_token" in config:
             result["session_token"] = config["session_token"]
 
+        if "server_side_encryption" in config:
+            if "sse_customer_key" in config or "sse_customer_algo" in config:
+                raise ValueError(
+                    "server_side_encryption cannot be combined with "
+                    "sse_customer_key or sse_customer_algo"
+                )
+            if config["server_side_encryption"] != "AES256":
+                raise ValueError("server_side_encryption only supports AES256")
+            result["extra_args"]["ServerSideEncryption"] = "AES256"
+
         if "sse_customer_key" in config:
             result["extra_args"]["SSECustomerKey"] = config["sse_customer_key"]
             result["extra_args"]["SSECustomerAlgorithm"] = config.get(
